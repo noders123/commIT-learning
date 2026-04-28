@@ -1,0 +1,23 @@
+{
+    email {$ACME_EMAIL}
+}
+
+(cloudflare_tls) {
+    tls {
+        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+}
+
+grafana.{$DOMAIN} {
+    import cloudflare_tls
+    reverse_proxy grafana:3000
+}
+
+openbao.{$DOMAIN} {
+    import cloudflare_tls
+
+    # Preserve the X-Forwarded-For header OpenBao uses for audit logs
+    reverse_proxy openbao:8200 {
+        header_up X-Forwarded-Proto https
+    }
+}

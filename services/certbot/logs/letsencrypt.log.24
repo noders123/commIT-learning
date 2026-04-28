@@ -1,0 +1,281 @@
+2026-04-25 20:47:20,716:DEBUG:certbot._internal.main:certbot version: 5.5.0
+2026-04-25 20:47:20,716:DEBUG:certbot._internal.main:Location of certbot entry point: /usr/local/bin/certbot
+2026-04-25 20:47:20,716:DEBUG:certbot._internal.main:Arguments: ['--dns-cloudflare', '--dns-cloudflare-credentials', '/etc/cloudflare/cloudflare.ini', '--dns-cloudflare-propagation-seconds', '30', '--non-interactive', '--agree-tos', '--email', 'tomers203@gmail.com', '--keep-until-expiring', '--cert-name', 'tomer-shahar.com', '-d', '*.tomer-shahar.com', '-d', 'tomer-shahar.com']
+2026-04-25 20:47:20,716:DEBUG:certbot._internal.main:Discovered plugins: PluginsRegistry(PluginEntryPoint#dns-cloudflare,PluginEntryPoint#manual,PluginEntryPoint#null,PluginEntryPoint#standalone,PluginEntryPoint#webroot)
+2026-04-25 20:47:20,816:DEBUG:certbot._internal.log:Root logging level set at 30
+2026-04-25 20:47:20,817:DEBUG:certbot._internal.plugins.selection:Requested authenticator dns-cloudflare and installer None
+2026-04-25 20:47:20,817:DEBUG:certbot._internal.plugins.selection:Single candidate plugin: * dns-cloudflare
+Description: Obtain certificates using a DNS TXT record (if you are using Cloudflare for DNS).
+Interfaces: Authenticator, Plugin
+Entry point: EntryPoint(name='dns-cloudflare', value='certbot_dns_cloudflare._internal.dns_cloudflare:Authenticator', group='certbot.plugins')
+Initialized: <certbot_dns_cloudflare._internal.dns_cloudflare.Authenticator object at 0xffff92be8710>
+Prep: True
+2026-04-25 20:47:20,817:DEBUG:certbot._internal.plugins.selection:Selected authenticator <certbot_dns_cloudflare._internal.dns_cloudflare.Authenticator object at 0xffff92be8710> and installer None
+2026-04-25 20:47:20,818:INFO:certbot._internal.plugins.selection:Plugins selected: Authenticator dns-cloudflare, Installer None
+2026-04-25 20:47:20,878:DEBUG:certbot._internal.main:Picked account: <Account(RegistrationResource(body=Registration(key=None, contact=(), agreement=None, status=None, terms_of_service_agreed=None, only_return_existing=None, external_account_binding=None), uri='https://acme-v02.api.letsencrypt.org/acme/acct/3275510601', new_authzr_uri=None, terms_of_service=None), 9c99d38342c7404d1ae2f92f5a1f27a0, Meta(creation_dt=datetime.datetime(2026, 4, 25, 20, 45, 8, tzinfo=datetime.timezone.utc), creation_host='8e4970685693', register_to_eff=None))>
+2026-04-25 20:47:20,879:DEBUG:acme.client:Sending GET request to https://acme-v02.api.letsencrypt.org/directory.
+2026-04-25 20:47:20,880:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): acme-v02.api.letsencrypt.org:443
+2026-04-25 20:47:21,583:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "GET /directory HTTP/1.1" 200 1033
+2026-04-25 20:47:21,585:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 20:47:21 GMT
+Content-Type: application/json
+Content-Length: 1033
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "EsVj9_QoXJQ": "https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417",
+  "keyChange": "https://acme-v02.api.letsencrypt.org/acme/key-change",
+  "meta": {
+    "caaIdentities": [
+      "letsencrypt.org"
+    ],
+    "profiles": {
+      "classic": "https://letsencrypt.org/docs/profiles#classic",
+      "shortlived": "https://letsencrypt.org/docs/profiles#shortlived",
+      "tlsclient": "https://letsencrypt.org/docs/profiles#tlsclient",
+      "tlsserver": "https://letsencrypt.org/docs/profiles#tlsserver"
+    },
+    "termsOfService": "https://letsencrypt.org/documents/LE-SA-v1.6-August-18-2025.pdf",
+    "website": "https://letsencrypt.org"
+  },
+  "newAccount": "https://acme-v02.api.letsencrypt.org/acme/new-acct",
+  "newNonce": "https://acme-v02.api.letsencrypt.org/acme/new-nonce",
+  "newOrder": "https://acme-v02.api.letsencrypt.org/acme/new-order",
+  "renewalInfo": "https://acme-v02.api.letsencrypt.org/acme/renewal-info",
+  "revokeCert": "https://acme-v02.api.letsencrypt.org/acme/revoke-cert"
+}
+2026-04-25 20:47:21,587:DEBUG:certbot._internal.display.obj:Notifying user: Requesting a certificate for *.tomer-shahar.com and tomer-shahar.com
+2026-04-25 20:47:21,591:DEBUG:acme.client:Requesting fresh nonce
+2026-04-25 20:47:21,592:DEBUG:acme.client:Sending HEAD request to https://acme-v02.api.letsencrypt.org/acme/new-nonce.
+2026-04-25 20:47:21,802:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "HEAD /acme/new-nonce HTTP/1.1" 200 0
+2026-04-25 20:47:21,803:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 20:47:21 GMT
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: MzOrV0tw8BhGYWi2C0ZLhTnGhQxz5_VN6A5u2SwjET6s_izKXv8
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+
+2026-04-25 20:47:21,804:DEBUG:acme.client:Storing nonce: MzOrV0tw8BhGYWi2C0ZLhTnGhQxz5_VN6A5u2SwjET6s_izKXv8
+2026-04-25 20:47:21,805:DEBUG:acme.client:JWS payload:
+b'{\n  "identifiers": [\n    {\n      "type": "dns",\n      "value": "*.tomer-shahar.com"\n    },\n    {\n      "type": "dns",\n      "value": "tomer-shahar.com"\n    }\n  ]\n}'
+2026-04-25 20:47:21,810:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/new-order:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJNek9yVjB0dzhCaEdZV2kyQzBaTGhUbkdoUXh6NV9WTjZBNXUyU3dqRVQ2c19pektYdjgiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL25ldy1vcmRlciJ9",
+  "signature": "YVyXi-Em_rd5j3FWef839-4_sdUbYkg2P6tFJBLHDEPavwmw5-xMsCy8fMNfFi2zfT4zI29Px6WBE6HNUrYZHd76CN2qSfQOF1A4Iy-90gFQYVo4U9iPV_VaXNlM64jQ-EWy5X3HJeuO9ar9mSOAQic_96kkcXrdwza1QZnfctzgmP2zGmmD5n5EP7hbVSm4fMzI0ZhhajGvTAhs8IvhRkFREzD0StbOnU1vxN-a2eh4WB-SxZWOL7k9l2ZFdtNNR_Ja32HTsmWzwaGY_kQpFHwNMqN8IS-KapyDh2hNnTCzCcoiqaBNCoeRPotv46B4d5FyoaEShSopx7WWUdYYbQ",
+  "payload": "ewogICJpZGVudGlmaWVycyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiZG5zIiwKICAgICAgInZhbHVlIjogIioudG9tZXItc2hhaGFyLmNvbSIKICAgIH0sCiAgICB7CiAgICAgICJ0eXBlIjogImRucyIsCiAgICAgICJ2YWx1ZSI6ICJ0b21lci1zaGFoYXIuY29tIgogICAgfQogIF0KfQ"
+}
+2026-04-25 20:47:22,084:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/new-order HTTP/1.1" 201 499
+2026-04-25 20:47:22,085:DEBUG:acme.client:Received response:
+HTTP 201
+Server: nginx
+Date: Sat, 25 Apr 2026 20:47:21 GMT
+Content-Type: application/json
+Content-Length: 499
+Connection: keep-alive
+Boulder-Requester: 3275510601
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Location: https://acme-v02.api.letsencrypt.org/acme/order/3275510601/504321281721
+Replay-Nonce: MzOrV0twTmwev2kcZabuMQbenNAxcjyyZL9dBzznOVzwZBEfPPU
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "status": "pending",
+  "expires": "2026-05-02T20:45:08Z",
+  "identifiers": [
+    {
+      "type": "dns",
+      "value": "*.tomer-shahar.com"
+    },
+    {
+      "type": "dns",
+      "value": "tomer-shahar.com"
+    }
+  ],
+  "authorizations": [
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351801",
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351901"
+  ],
+  "finalize": "https://acme-v02.api.letsencrypt.org/acme/finalize/3275510601/504321281721"
+}
+2026-04-25 20:47:22,086:DEBUG:acme.client:Storing nonce: MzOrV0twTmwev2kcZabuMQbenNAxcjyyZL9dBzznOVzwZBEfPPU
+2026-04-25 20:47:22,086:DEBUG:acme.client:JWS payload:
+b''
+2026-04-25 20:47:22,090:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351801:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJNek9yVjB0d1Rtd2V2MmtjWmFidU1RYmVuTkF4Y2p5eVpMOWRCenpuT1Z6d1pCRWZQUFUiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzMyNzU1MTA2MDEvNjkzODA5MzUxODAxIn0",
+  "signature": "wmS-vuIsPF-f62P9g0BeKp_B1hHa-CW51fliJ2JEOQwsFzvs5esOpOKkBcCuy7Aq5ygvyfPRUyqZNmsBwR1ZEMC8n7R17Mw6aAfBAiXdIqG7CA1khYv-MnGvZdJjo6dl5kO7VMv_b0xFBb_twvI-MZ8iEGy44WtBoldkCDTMi0vW0q4kXdnB3GHOzJafxG2AHbUelPg0wIBaFPWgmo2NSEzZHTVa2siHlML-yNRRVXTD_oVem-3uX_76FM4tlMA-Lr1qDMYozWJaFSI0YY3_YRCYTGR14MvRhg2IYZ-p-IRTH5G1IPdh4TYGwHchjvKhth_r5FDoty8E4TMg2h8nkg",
+  "payload": ""
+}
+2026-04-25 20:47:22,302:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/3275510601/693809351801 HTTP/1.1" 200 398
+2026-04-25 20:47:22,303:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 20:47:22 GMT
+Content-Type: application/json
+Content-Length: 398
+Connection: keep-alive
+Boulder-Requester: 3275510601
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: vAfF_GdtwIsDS2MR0AgFgW1O3FgPi5gOvgwx8eZ5Q9OiufhxoaQ
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "tomer-shahar.com"
+  },
+  "status": "pending",
+  "expires": "2026-05-02T20:45:08Z",
+  "challenges": [
+    {
+      "type": "dns-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351801/TLXe9w",
+      "status": "pending",
+      "token": "ywQDjxfsaqcU_Ypb3BXmXzs2_oHhDC1-QjgvM3MXliE"
+    }
+  ],
+  "wildcard": true
+}
+2026-04-25 20:47:22,304:DEBUG:acme.client:Storing nonce: vAfF_GdtwIsDS2MR0AgFgW1O3FgPi5gOvgwx8eZ5Q9OiufhxoaQ
+2026-04-25 20:47:22,305:DEBUG:acme.client:JWS payload:
+b''
+2026-04-25 20:47:22,308:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351901:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJ2QWZGX0dkdHdJc0RTMk1SMEFnRmdXMU8zRmdQaTVnT3Znd3g4ZVo1UTlPaXVmaHhvYVEiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzMyNzU1MTA2MDEvNjkzODA5MzUxOTAxIn0",
+  "signature": "eOvYmc6h4_M2QO8Tj9p8L6vqvRv3f8pAtf0J_v7b8ewOZABc2g3DoO8wTqjEWovbSv_E7-BWXarst4cPdHxC2o4bjrtetEug8afBrhqZ6E9XPP_U7BchwbzLj2MopyM6Dp81GDe6N9DhgzIgKK1dSrFCwvaILMm4Cd4NN_qCs1MhGRo28NHFoK0Be1q9hQVs_mwMp9Zlt1xc0_ruR_PpJzAC9EERJy8dV9fNyCKOvBZn6fym1pME3ojPat4JewslqQMXcr4gETaHwPfBe7QOHEXuoLjF79-7aCESVLelhqztrhWJFjV50mvspqZQcFn2EaMeCdebQvKkb9-9cpOj7A",
+  "payload": ""
+}
+2026-04-25 20:47:22,603:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/3275510601/693809351901 HTTP/1.1" 200 824
+2026-04-25 20:47:22,604:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 20:47:22 GMT
+Content-Type: application/json
+Content-Length: 824
+Connection: keep-alive
+Boulder-Requester: 3275510601
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: MzOrV0twGQqHw7evhFBMVU4mGYRTUU9NVdj4_3FEDSdKg5_1glQ
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "tomer-shahar.com"
+  },
+  "status": "pending",
+  "expires": "2026-05-02T20:45:08Z",
+  "challenges": [
+    {
+      "type": "dns-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/XZmUng",
+      "status": "pending",
+      "token": "i1hjLqlaENizPJk8KLuKl0m6nyEQU68mjBCrJ7PTX1U"
+    },
+    {
+      "type": "tls-alpn-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/ZNrAYg",
+      "status": "pending",
+      "token": "i1hjLqlaENizPJk8KLuKl0m6nyEQU68mjBCrJ7PTX1U"
+    },
+    {
+      "type": "http-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/bWd7kQ",
+      "status": "pending",
+      "token": "i1hjLqlaENizPJk8KLuKl0m6nyEQU68mjBCrJ7PTX1U"
+    }
+  ]
+}
+2026-04-25 20:47:22,604:DEBUG:acme.client:Storing nonce: MzOrV0twGQqHw7evhFBMVU4mGYRTUU9NVdj4_3FEDSdKg5_1glQ
+2026-04-25 20:47:22,605:DEBUG:acme.challenges:tls-alpn-01 was not recognized, full message: {'type': 'tls-alpn-01', 'url': 'https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/ZNrAYg', 'status': 'pending', 'token': 'i1hjLqlaENizPJk8KLuKl0m6nyEQU68mjBCrJ7PTX1U'}
+2026-04-25 20:47:22,606:INFO:certbot._internal.auth_handler:Performing the following challenges:
+2026-04-25 20:47:22,606:INFO:certbot._internal.auth_handler:dns-01 challenge for Identifier(typ=IdentifierType(dns), value='tomer-shahar.com')
+2026-04-25 20:47:22,606:INFO:certbot._internal.auth_handler:dns-01 challenge for Identifier(typ=IdentifierType(dns), value='tomer-shahar.com')
+2026-04-25 20:47:22,621:DEBUG:urllib3.util.retry:Converted retries value: 5 -> Retry(total=5, connect=None, read=None, redirect=None, status=None)
+2026-04-25 20:47:22,622:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.cloudflare.com:443
+2026-04-25 20:47:22,978:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones?name=tomer-shahar.com&per_page=1 HTTP/1.1" 200 None
+2026-04-25 20:47:23,419:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones?name=com&per_page=1 HTTP/1.1" 200 None
+2026-04-25 20:47:23,423:DEBUG:certbot._internal.error_handler:Encountered exception:
+Traceback (most recent call last):
+  File "/opt/certbot/src/certbot/src/certbot/_internal/auth_handler.py", line 84, in handle_authorizations
+    resps = self.auth.perform(achalls)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/src/certbot/plugins/dns_common.py", line 78, in perform
+    self._perform(domain, validation_domain_name, validation)
+  File "/opt/certbot/src/plugin/src/certbot_dns_cloudflare/_internal/dns_cloudflare.py", line 75, in _perform
+    self._get_cloudflare_client().add_txt_record(domain, validation_name, validation, self.ttl)
+  File "/opt/certbot/src/plugin/src/certbot_dns_cloudflare/_internal/dns_cloudflare.py", line 120, in add_txt_record
+    zone_id = self._find_zone_id(domain)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/plugin/src/certbot_dns_cloudflare/_internal/dns_cloudflare.py", line 237, in _find_zone_id
+    raise errors.PluginError('Unable to determine zone_id for {0} using zone names: '
+certbot.errors.PluginError: Unable to determine zone_id for tomer-shahar.com using zone names: ['tomer-shahar.com', 'com']. Please confirm that the domain name has been entered correctly and is already associated with the supplied Cloudflare account.
+
+2026-04-25 20:47:23,424:DEBUG:certbot._internal.error_handler:Calling registered functions
+2026-04-25 20:47:23,424:INFO:certbot._internal.auth_handler:Cleaning up challenges
+2026-04-25 20:47:23,438:DEBUG:urllib3.util.retry:Converted retries value: 5 -> Retry(total=5, connect=None, read=None, redirect=None, status=None)
+2026-04-25 20:47:23,439:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.cloudflare.com:443
+2026-04-25 20:47:23,829:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones?name=tomer-shahar.com&per_page=1 HTTP/1.1" 200 None
+2026-04-25 20:47:24,182:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones?name=com&per_page=1 HTTP/1.1" 200 None
+2026-04-25 20:47:24,184:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Encountered error finding zone_id during deletion: Unable to determine zone_id for tomer-shahar.com using zone names: ['tomer-shahar.com', 'com']. Please confirm that the domain name has been entered correctly and is already associated with the supplied Cloudflare account.
+2026-04-25 20:47:24,202:DEBUG:urllib3.util.retry:Converted retries value: 5 -> Retry(total=5, connect=None, read=None, redirect=None, status=None)
+2026-04-25 20:47:24,203:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.cloudflare.com:443
+2026-04-25 20:47:24,852:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones?name=tomer-shahar.com&per_page=1 HTTP/1.1" 200 None
+2026-04-25 20:47:25,262:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones?name=com&per_page=1 HTTP/1.1" 200 None
+2026-04-25 20:47:25,264:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Encountered error finding zone_id during deletion: Unable to determine zone_id for tomer-shahar.com using zone names: ['tomer-shahar.com', 'com']. Please confirm that the domain name has been entered correctly and is already associated with the supplied Cloudflare account.
+2026-04-25 20:47:25,270:DEBUG:certbot._internal.log:Exiting abnormally:
+Traceback (most recent call last):
+  File "/usr/local/bin/certbot", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/certbot/src/certbot/src/certbot/main.py", line 18, in main
+    return internal_main.main(cli_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/src/certbot/_internal/main.py", line 1886, in main
+    return config.func(config, plugins)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/src/certbot/_internal/main.py", line 1598, in certonly
+    lineage = _get_and_save_cert(le_client, config, sans, certname, lineage)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/src/certbot/_internal/main.py", line 143, in _get_and_save_cert
+    lineage = le_client.obtain_and_enroll_certificate(sans, certname)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/src/certbot/_internal/client.py", line 533, in obtain_and_enroll_certificate
+    cert, chain, key, _ = self.obtain_certificate(sans)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/src/certbot/_internal/client.py", line 434, in obtain_certificate
+    orderr = self._get_order_and_authorizations(csr.data, self.config.allow_subset_of_names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/src/certbot/_internal/client.py", line 512, in _get_order_and_authorizations
+    authzr = self.auth_handler.handle_authorizations(orderr, self.config, best_effort)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/src/certbot/_internal/auth_handler.py", line 84, in handle_authorizations
+    resps = self.auth.perform(achalls)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/src/certbot/plugins/dns_common.py", line 78, in perform
+    self._perform(domain, validation_domain_name, validation)
+  File "/opt/certbot/src/plugin/src/certbot_dns_cloudflare/_internal/dns_cloudflare.py", line 75, in _perform
+    self._get_cloudflare_client().add_txt_record(domain, validation_name, validation, self.ttl)
+  File "/opt/certbot/src/plugin/src/certbot_dns_cloudflare/_internal/dns_cloudflare.py", line 120, in add_txt_record
+    zone_id = self._find_zone_id(domain)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/plugin/src/certbot_dns_cloudflare/_internal/dns_cloudflare.py", line 237, in _find_zone_id
+    raise errors.PluginError('Unable to determine zone_id for {0} using zone names: '
+certbot.errors.PluginError: Unable to determine zone_id for tomer-shahar.com using zone names: ['tomer-shahar.com', 'com']. Please confirm that the domain name has been entered correctly and is already associated with the supplied Cloudflare account.
+2026-04-25 20:47:25,273:ERROR:certbot._internal.log:Unable to determine zone_id for tomer-shahar.com using zone names: ['tomer-shahar.com', 'com']. Please confirm that the domain name has been entered correctly and is already associated with the supplied Cloudflare account.

@@ -1,0 +1,35 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+{
+  "manifestVersion": "2.0.0",
+  "signatureType": "grafana",
+  "signedByOrg": "grafana",
+  "signedByOrgName": "Grafana Labs",
+  "plugin": "elasticsearch",
+  "version": "12.5.5",
+  "time": 1776702165799,
+  "keyId": "7e4d0c6a708866e7",
+  "files": {
+    "CHANGELOG.md": "1391be85ee252120c799e15ea0a9f082076fe15834dc8a65ab79c9135edfc5bf",
+    "gpx_grafana_elasticsearch_datasource_linux_arm64": "1cd399bffe2d41d02cf8fde48398e0cffd866aaa847e178ccc4726643a3d330b",
+    "README.md": "1879fc1ceda6be2ec8e81261ba926a7c868560905253e570febca41e8143d7f8",
+    "plugin.json": "724d5fcce94a244239227caa33dc04899e43b52b70840edf9e20e5d64b0fc9d5",
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "module.js": "05471752f63117af9e6179107df02a3790891a2aa8b9733297ec8ac61ea97f77",
+    "img/elasticsearch.svg": "79e9c13448cdf9257d634af416277893aea5fd48376776c26470b902cf42206f",
+    "go_plugin_build_manifest": "46e811107343c6518bbae8a64abd3156ea46524d3bad15989ae0384292d50000",
+    "query_help.md": "5a854fcc0a588ef1b502000a2dd03430d6d485998922e8f117d223466dc77254",
+    "module.js.map": "5285c80d16a6b7829e7b820fe200273f55437e715d3fdea5079d2eac6c2edd72"
+  }
+}
+-----BEGIN PGP SIGNATURE-----
+
+wsA+BAETCgBtBYJp5lLWCRB+TQxqcIhm50UUAAAAAAAcACBzYWx0QG5vdGF0
+aW9ucy5vcGVucGdwanMub3JnF73w7UPQVJ4upEmtK2X7Z8ykzIFa2YxRXuHE
+Qw9TJawWIQTzOyW2kQdOhGNlcPN+TQxqcIhm5wAAi4kCCQHZC2aNB4BXgynz
+WC48k/JbAXy2yVS5X35r1NxiV9Q6WTnTAhvK/VUJZ6AY/fmTQExEHH9EPpAF
+TcrNd7i0yN/PmAIIhwCyLAdCmOtzV5rMI8IBBFA2anK8EEZggMKKZKE9zI4s
+/gYUHkr4jmyGQ0qxsN6eIwW0QsQFFTiBjtximlHrwJ8=
+=iYsy
+-----END PGP SIGNATURE-----

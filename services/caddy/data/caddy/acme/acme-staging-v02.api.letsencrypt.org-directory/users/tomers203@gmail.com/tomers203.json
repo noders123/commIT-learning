@@ -1,0 +1,8 @@
+{
+	"status": "valid",
+	"contact": [
+		"mailto:tomers203@gmail.com"
+	],
+	"termsOfServiceAgreed": true,
+	"location": "https://acme-staging-v02.api.letsencrypt.org/acme/acct/286653944"
+}

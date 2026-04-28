@@ -1,0 +1,76 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN=${DOMAIN}
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
+      - ./nginx/ssl_params.conf:/etc/nginx/ssl_params.conf:ro
+      - ./nginx/entrypoint.sh:/entrypoint.sh:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    depends_on:
+      - certbot
+    networks:
+      - monitoring-network
+
+  certbot:
+    image: certbot/dns-cloudflare
+    container_name: certbot
+    restart: unless-stopped
+    environment:
+      - DOMAIN=${DOMAIN}
+      - ACME_EMAIL=${ACME_EMAIL}
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/logs:/var/log/letsencrypt
+      - ./certbot/entrypoint.sh:/entrypoint.sh:ro
+    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    networks:
+      - monitoring-network
+
+  grafana:
+    image: grafana/grafana:13.0-ubuntu
+    container_name: grafana
+    restart: unless-stopped
+    user: '0'
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=Ultra123
+      - GF_SERVER_ROOT_URL=https://grafana.${DOMAIN}
+      - GF_SERVER_PROTOCOL=http   # nginx terminates TLS; Grafana stays plain HTTP internally
+    volumes:
+      - ./grafana/data:/var/lib/grafana
+      - ./grafana/config:/etc/grafana
+      - ./grafana/plugins:/var/lib/grafana/plugins
+    networks:
+      - monitoring-network
+
+  openbao:
+    image: quay.io/openbao/openbao:2.5.3
+    container_name: openbao
+    restart: unless-stopped
+    cap_add:
+      - IPC_LOCK
+    command: ["bao", "server", "-config=/openbao/config/config.hcl"]
+    volumes:
+      - ./openbao/config:/openbao/config:ro
+      - ./openbao/data:/openbao/data
+      - ./openbao/logs:/openbao/logs
+    healthcheck:
+      test: ["CMD-SHELL", "bao status -address=http://127.0.0.1:8200 || [ $$? -eq 2 ]"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - monitoring-network
+
+networks:
+  monitoring-network:
+    driver: bridge

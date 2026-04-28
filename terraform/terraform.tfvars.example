@@ -1,0 +1,14 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit real credentials.
+
+aws_region   = "us-east-1"
+project_name = "obs-lab"
+
+# Your public IP — find it with: curl -s checkip.amazonaws.com
+your_ip_cidr = "YOUR_PUBLIC_IP/32"
+
+# Optional: set to an existing EC2 key pair name to enable direct SSH.
+# Omit (or leave null) to use SSM Session Manager instead.
+# key_pair_name = "my-key-pair"
+
+db_password = "ChangeMe123!"

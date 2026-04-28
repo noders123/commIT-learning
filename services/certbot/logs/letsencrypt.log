@@ -1,0 +1,590 @@
+2026-04-25 21:12:43,229:DEBUG:certbot._internal.main:certbot version: 5.5.0
+2026-04-25 21:12:43,229:DEBUG:certbot._internal.main:Location of certbot entry point: /usr/local/bin/certbot
+2026-04-25 21:12:43,229:DEBUG:certbot._internal.main:Arguments: ['--dns-cloudflare', '--dns-cloudflare-credentials', '/etc/cloudflare/cloudflare.ini', '--dns-cloudflare-propagation-seconds', '30', '--non-interactive', '--agree-tos', '--email', 'tomers203@gmail.com', '--keep-until-expiring', '--cert-name', 'tomer-shahar.com', '-d', '*.tomer-shahar.com', '-d', 'tomer-shahar.com']
+2026-04-25 21:12:43,229:DEBUG:certbot._internal.main:Discovered plugins: PluginsRegistry(PluginEntryPoint#dns-cloudflare,PluginEntryPoint#manual,PluginEntryPoint#null,PluginEntryPoint#standalone,PluginEntryPoint#webroot)
+2026-04-25 21:12:43,297:DEBUG:certbot._internal.log:Root logging level set at 30
+2026-04-25 21:12:43,299:DEBUG:certbot._internal.plugins.selection:Requested authenticator dns-cloudflare and installer None
+2026-04-25 21:12:43,299:DEBUG:certbot._internal.plugins.selection:Single candidate plugin: * dns-cloudflare
+Description: Obtain certificates using a DNS TXT record (if you are using Cloudflare for DNS).
+Interfaces: Authenticator, Plugin
+Entry point: EntryPoint(name='dns-cloudflare', value='certbot_dns_cloudflare._internal.dns_cloudflare:Authenticator', group='certbot.plugins')
+Initialized: <certbot_dns_cloudflare._internal.dns_cloudflare.Authenticator object at 0xffffb2940230>
+Prep: True
+2026-04-25 21:12:43,299:DEBUG:certbot._internal.plugins.selection:Selected authenticator <certbot_dns_cloudflare._internal.dns_cloudflare.Authenticator object at 0xffffb2940230> and installer None
+2026-04-25 21:12:43,299:INFO:certbot._internal.plugins.selection:Plugins selected: Authenticator dns-cloudflare, Installer None
+2026-04-25 21:12:43,363:DEBUG:certbot._internal.main:Picked account: <Account(RegistrationResource(body=Registration(key=None, contact=(), agreement=None, status=None, terms_of_service_agreed=None, only_return_existing=None, external_account_binding=None), uri='https://acme-v02.api.letsencrypt.org/acme/acct/3275510601', new_authzr_uri=None, terms_of_service=None), 9c99d38342c7404d1ae2f92f5a1f27a0, Meta(creation_dt=datetime.datetime(2026, 4, 25, 20, 45, 8, tzinfo=datetime.timezone.utc), creation_host='8e4970685693', register_to_eff=None))>
+2026-04-25 21:12:43,364:DEBUG:acme.client:Sending GET request to https://acme-v02.api.letsencrypt.org/directory.
+2026-04-25 21:12:43,365:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): acme-v02.api.letsencrypt.org:443
+2026-04-25 21:12:44,125:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "GET /directory HTTP/1.1" 200 1033
+2026-04-25 21:12:44,127:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 21:12:44 GMT
+Content-Type: application/json
+Content-Length: 1033
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "20WKNo53mCw": "https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417",
+  "keyChange": "https://acme-v02.api.letsencrypt.org/acme/key-change",
+  "meta": {
+    "caaIdentities": [
+      "letsencrypt.org"
+    ],
+    "profiles": {
+      "classic": "https://letsencrypt.org/docs/profiles#classic",
+      "shortlived": "https://letsencrypt.org/docs/profiles#shortlived",
+      "tlsclient": "https://letsencrypt.org/docs/profiles#tlsclient",
+      "tlsserver": "https://letsencrypt.org/docs/profiles#tlsserver"
+    },
+    "termsOfService": "https://letsencrypt.org/documents/LE-SA-v1.6-August-18-2025.pdf",
+    "website": "https://letsencrypt.org"
+  },
+  "newAccount": "https://acme-v02.api.letsencrypt.org/acme/new-acct",
+  "newNonce": "https://acme-v02.api.letsencrypt.org/acme/new-nonce",
+  "newOrder": "https://acme-v02.api.letsencrypt.org/acme/new-order",
+  "renewalInfo": "https://acme-v02.api.letsencrypt.org/acme/renewal-info",
+  "revokeCert": "https://acme-v02.api.letsencrypt.org/acme/revoke-cert"
+}
+2026-04-25 21:12:44,130:DEBUG:certbot._internal.display.obj:Notifying user: Requesting a certificate for *.tomer-shahar.com and tomer-shahar.com
+2026-04-25 21:12:44,135:DEBUG:acme.client:Requesting fresh nonce
+2026-04-25 21:12:44,135:DEBUG:acme.client:Sending HEAD request to https://acme-v02.api.letsencrypt.org/acme/new-nonce.
+2026-04-25 21:12:44,339:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "HEAD /acme/new-nonce HTTP/1.1" 200 0
+2026-04-25 21:12:44,340:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 21:12:44 GMT
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: MzOrV0tw1pfc4PU55TnG896k_9yRQb5H7p-ua-PF2_Q5lVkN3xo
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+
+2026-04-25 21:12:44,341:DEBUG:acme.client:Storing nonce: MzOrV0tw1pfc4PU55TnG896k_9yRQb5H7p-ua-PF2_Q5lVkN3xo
+2026-04-25 21:12:44,341:DEBUG:acme.client:JWS payload:
+b'{\n  "identifiers": [\n    {\n      "type": "dns",\n      "value": "*.tomer-shahar.com"\n    },\n    {\n      "type": "dns",\n      "value": "tomer-shahar.com"\n    }\n  ]\n}'
+2026-04-25 21:12:44,347:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/new-order:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJNek9yVjB0dzFwZmM0UFU1NVRuRzg5NmtfOXlSUWI1SDdwLXVhLVBGMl9RNWxWa04zeG8iLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL25ldy1vcmRlciJ9",
+  "signature": "zBg991ejt68d7Hm_qpe4Fd_JB4W4APKjQ3AhHyb3vByH-g4XyyZ7ETSu-TCgGAE1c3V9asxh__ekUB4Fiuw_Nzzh5nvRmlDFLfRaW87wETt5Vh39isg1VTe0aKWuFJ5P7szT655zcaHQm8UqBboUHGBu_SYf3sEzjW_UIweEHCH9wDEwvQPP3osTyYS1rS1RY0VGoRJFsMffKnq3VcZjkE_5Pk5d4yxYRdPKmLYk-OD6K9eFYMecPifK7eR37OaseiJbikBM--_P97dN7lIzfUK8sjAqdwK89UUrMUVbHu4Um8yzTRoGrJdmkjfWvRCA0f0338K2Y7xYvVWGUUoXYA",
+  "payload": "ewogICJpZGVudGlmaWVycyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiZG5zIiwKICAgICAgInZhbHVlIjogIioudG9tZXItc2hhaGFyLmNvbSIKICAgIH0sCiAgICB7CiAgICAgICJ0eXBlIjogImRucyIsCiAgICAgICJ2YWx1ZSI6ICJ0b21lci1zaGFoYXIuY29tIgogICAgfQogIF0KfQ"
+}
+2026-04-25 21:12:44,571:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/new-order HTTP/1.1" 201 499
+2026-04-25 21:12:44,573:DEBUG:acme.client:Received response:
+HTTP 201
+Server: nginx
+Date: Sat, 25 Apr 2026 21:12:44 GMT
+Content-Type: application/json
+Content-Length: 499
+Connection: keep-alive
+Boulder-Requester: 3275510601
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Location: https://acme-v02.api.letsencrypt.org/acme/order/3275510601/504321281721
+Replay-Nonce: MzOrV0tw2GJHuh-vcC-fFa3G12VeGuG8QXFYOvRFaSfKx3j6NP8
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "status": "pending",
+  "expires": "2026-05-02T20:45:08Z",
+  "identifiers": [
+    {
+      "type": "dns",
+      "value": "*.tomer-shahar.com"
+    },
+    {
+      "type": "dns",
+      "value": "tomer-shahar.com"
+    }
+  ],
+  "authorizations": [
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351801",
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351901"
+  ],
+  "finalize": "https://acme-v02.api.letsencrypt.org/acme/finalize/3275510601/504321281721"
+}
+2026-04-25 21:12:44,573:DEBUG:acme.client:Storing nonce: MzOrV0tw2GJHuh-vcC-fFa3G12VeGuG8QXFYOvRFaSfKx3j6NP8
+2026-04-25 21:12:44,574:DEBUG:acme.client:JWS payload:
+b''
+2026-04-25 21:12:44,578:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351801:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJNek9yVjB0dzJHSkh1aC12Y0MtZkZhM0cxMlZlR3VHOFFYRllPdlJGYVNmS3gzajZOUDgiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzMyNzU1MTA2MDEvNjkzODA5MzUxODAxIn0",
+  "signature": "dZzGKfLv82X8ng-EVwoqUSQE5CN4IAOzKZVK061b4LlMmYfihl6_t8Tgf_wlsY31jOLwnCmjxEdlhS7trTvdRWz82PRymLvViPFg19CuKOCgRkXTLo47SVGFZLV49BqvhQsHKsRl3n5anQ8Hpu1fO_m71pCiewOzkMclzCuoL3vTnznvKqtzIolQCxBsWr7Yy2NVAtrPDEv8Ez6hq0uIspf5i23LYXRSjB784LHi5YUcKXwqjeySRzMlBB49RXAvVYaKBw5gcKaNoN7wryxao-dROjsOsdu4Ln9mrvoI4yppQ5Y_JaBt5Ien5Y9FQnWIFxr08sLvYdeAHCKA9XjgDA",
+  "payload": ""
+}
+2026-04-25 21:12:44,797:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/3275510601/693809351801 HTTP/1.1" 200 398
+2026-04-25 21:12:44,798:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 21:12:44 GMT
+Content-Type: application/json
+Content-Length: 398
+Connection: keep-alive
+Boulder-Requester: 3275510601
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: MzOrV0twY3IIq7IJwkR3-LDjo5RsYW6ycuTMaiv7wjFYXN360Lo
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "tomer-shahar.com"
+  },
+  "status": "pending",
+  "expires": "2026-05-02T20:45:08Z",
+  "challenges": [
+    {
+      "type": "dns-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351801/TLXe9w",
+      "status": "pending",
+      "token": "ywQDjxfsaqcU_Ypb3BXmXzs2_oHhDC1-QjgvM3MXliE"
+    }
+  ],
+  "wildcard": true
+}
+2026-04-25 21:12:44,799:DEBUG:acme.client:Storing nonce: MzOrV0twY3IIq7IJwkR3-LDjo5RsYW6ycuTMaiv7wjFYXN360Lo
+2026-04-25 21:12:44,800:DEBUG:acme.client:JWS payload:
+b''
+2026-04-25 21:12:44,804:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351901:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJNek9yVjB0d1kzSUlxN0lKd2tSMy1MRGpvNVJzWVc2eWN1VE1haXY3d2pGWVhOMzYwTG8iLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzMyNzU1MTA2MDEvNjkzODA5MzUxOTAxIn0",
+  "signature": "8YNOjbzODa8HO_DhBkITC3cNaV1oqz625HgwEvg4S2-bx5gg4lRTUrPuTdfFEDkm3t2qvxWryOUPsTDL6CF5H_1x7iu4QE_It6nB95YDL5n72E0CP0pT_TUmaajplORNvoQj_yMjU9fls9gzfwuMzontVQBXszPLm-Ng7U3mRmEWJF3XGvu-SxPwnm73Ba_6g7GCl96zNswNGLzSHHCyHJl7WnM-pS4w7P9ktRD_RyQ5l_zuVOHgIv2gqDTjgfy8ZhkTtn_Iwu5dIRDF5VetBFJyrcmfscRNw9DrkYAtCemZXIOlRVNqweU6GGHYbgbZ7noF3LSGQUuJyzP6lrJZpQ",
+  "payload": ""
+}
+2026-04-25 21:12:45,081:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/3275510601/693809351901 HTTP/1.1" 200 824
+2026-04-25 21:12:45,083:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 21:12:45 GMT
+Content-Type: application/json
+Content-Length: 824
+Connection: keep-alive
+Boulder-Requester: 3275510601
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: MzOrV0tws8ZKwUZRlRpt0aXQ9FKkTRMVMQobi0zbKYpxsTi7eO0
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "tomer-shahar.com"
+  },
+  "status": "pending",
+  "expires": "2026-05-02T20:45:08Z",
+  "challenges": [
+    {
+      "type": "dns-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/XZmUng",
+      "status": "pending",
+      "token": "i1hjLqlaENizPJk8KLuKl0m6nyEQU68mjBCrJ7PTX1U"
+    },
+    {
+      "type": "http-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/bWd7kQ",
+      "status": "pending",
+      "token": "i1hjLqlaENizPJk8KLuKl0m6nyEQU68mjBCrJ7PTX1U"
+    },
+    {
+      "type": "tls-alpn-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/ZNrAYg",
+      "status": "pending",
+      "token": "i1hjLqlaENizPJk8KLuKl0m6nyEQU68mjBCrJ7PTX1U"
+    }
+  ]
+}
+2026-04-25 21:12:45,084:DEBUG:acme.client:Storing nonce: MzOrV0tws8ZKwUZRlRpt0aXQ9FKkTRMVMQobi0zbKYpxsTi7eO0
+2026-04-25 21:12:45,085:DEBUG:acme.challenges:tls-alpn-01 was not recognized, full message: {'type': 'tls-alpn-01', 'url': 'https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/ZNrAYg', 'status': 'pending', 'token': 'i1hjLqlaENizPJk8KLuKl0m6nyEQU68mjBCrJ7PTX1U'}
+2026-04-25 21:12:45,087:INFO:certbot._internal.auth_handler:Performing the following challenges:
+2026-04-25 21:12:45,087:INFO:certbot._internal.auth_handler:dns-01 challenge for Identifier(typ=IdentifierType(dns), value='tomer-shahar.com')
+2026-04-25 21:12:45,088:INFO:certbot._internal.auth_handler:dns-01 challenge for Identifier(typ=IdentifierType(dns), value='tomer-shahar.com')
+2026-04-25 21:12:45,103:DEBUG:urllib3.util.retry:Converted retries value: 5 -> Retry(total=5, connect=None, read=None, redirect=None, status=None)
+2026-04-25 21:12:45,104:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.cloudflare.com:443
+2026-04-25 21:12:45,620:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones?name=tomer-shahar.com&per_page=1 HTTP/1.1" 200 None
+2026-04-25 21:12:45,624:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Found zone_id of c98efdfc1a239b0e4af01e70528d3060 for tomer-shahar.com using name tomer-shahar.com
+2026-04-25 21:12:45,625:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Attempting to add record to zone c98efdfc1a239b0e4af01e70528d3060: {'type': 'TXT', 'name': '_acme-challenge.tomer-shahar.com', 'content': 'BpZT6G__4X0u9crgmtIt-vUB-w36K7mB0_brTDUxZ64', 'ttl': 120}
+2026-04-25 21:12:46,330:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "POST /client/v4/zones/c98efdfc1a239b0e4af01e70528d3060/dns_records HTTP/1.1" 200 None
+2026-04-25 21:12:46,670:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones/c98efdfc1a239b0e4af01e70528d3060/dns_records?type=TXT&name=_acme-challenge.tomer-shahar.com&content=BpZT6G__4X0u9crgmtIt-vUB-w36K7mB0_brTDUxZ64&per_page=1 HTTP/1.1" 200 None
+2026-04-25 21:12:46,671:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Successfully added TXT record with record_id: dd610c8639812ec9e78f1deb33bcf244
+2026-04-25 21:12:46,689:DEBUG:urllib3.util.retry:Converted retries value: 5 -> Retry(total=5, connect=None, read=None, redirect=None, status=None)
+2026-04-25 21:12:46,690:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.cloudflare.com:443
+2026-04-25 21:12:47,333:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones?name=tomer-shahar.com&per_page=1 HTTP/1.1" 200 None
+2026-04-25 21:12:47,336:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Found zone_id of c98efdfc1a239b0e4af01e70528d3060 for tomer-shahar.com using name tomer-shahar.com
+2026-04-25 21:12:47,336:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Attempting to add record to zone c98efdfc1a239b0e4af01e70528d3060: {'type': 'TXT', 'name': '_acme-challenge.tomer-shahar.com', 'content': 'dCSiPrrtAV_JBo3eWLi94Os5ue-A1Wx0aaQq6GCx12s', 'ttl': 120}
+2026-04-25 21:12:47,770:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "POST /client/v4/zones/c98efdfc1a239b0e4af01e70528d3060/dns_records HTTP/1.1" 200 None
+2026-04-25 21:12:48,069:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones/c98efdfc1a239b0e4af01e70528d3060/dns_records?type=TXT&name=_acme-challenge.tomer-shahar.com&content=dCSiPrrtAV_JBo3eWLi94Os5ue-A1Wx0aaQq6GCx12s&per_page=1 HTTP/1.1" 200 None
+2026-04-25 21:12:48,071:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Successfully added TXT record with record_id: 3b741df6502c6ff96d4b568709bb6fe0
+2026-04-25 21:12:48,077:DEBUG:certbot._internal.display.obj:Notifying user: Waiting 30 seconds for DNS changes to propagate
+2026-04-25 21:13:18,079:DEBUG:acme.client:JWS payload:
+b'{}'
+2026-04-25 21:13:18,086:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351801/TLXe9w:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJNek9yVjB0d3M4Wkt3VVpSbFJwdDBhWFE5RktrVFJNVk1Rb2JpMHpiS1lweHNUaTdlTzAiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2NoYWxsLzMyNzU1MTA2MDEvNjkzODA5MzUxODAxL1RMWGU5dyJ9",
+  "signature": "c71TaZtfc3mLzcFKLRJyvyvF8CGu7AxRMNx39SQXpQ_3je0rEu0zVT69RBaVPAHYNeIRLbBWz6k73M3R4DF3ML4MugdF2iyiIvyBTMfqfr8TDaMN3IrrasC_d9ta4RSSILJQ0xdNyK75ur0LT_9mAGEXQK5UzK6QXT0tr67YCyJx95QqodkhuTeL_DmrBGDVgb_wy-_AhQVUMuEfWWS4kZ1bPMuwuLiixwRnu8898fcLx-TdfXzQTrjWjwuvLVKeLoyMrBquA0em4GETkyZ_F6EOIXVjsvvF_aHEVNDRTj4BuKMvJJRijb_yUKGQGAkMP8O-zeoPVxh1_GKBjmj19w",
+  "payload": "e30"
+}
+2026-04-25 21:13:18,319:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/chall/3275510601/693809351801/TLXe9w HTTP/1.1" 200 194
+2026-04-25 21:13:18,320:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 21:13:18 GMT
+Content-Type: application/json
+Content-Length: 194
+Connection: keep-alive
+Boulder-Requester: 3275510601
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index", <https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351801>;rel="up"
+Location: https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351801/TLXe9w
+Replay-Nonce: MzOrV0twIv7NyW_zbol05WhkK-PzB34faOpdWYSmG0c_-XLptqg
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "type": "dns-01",
+  "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351801/TLXe9w",
+  "status": "pending",
+  "token": "ywQDjxfsaqcU_Ypb3BXmXzs2_oHhDC1-QjgvM3MXliE"
+}
+2026-04-25 21:13:18,320:DEBUG:acme.client:Storing nonce: MzOrV0twIv7NyW_zbol05WhkK-PzB34faOpdWYSmG0c_-XLptqg
+2026-04-25 21:13:18,321:DEBUG:acme.client:JWS payload:
+b'{}'
+2026-04-25 21:13:18,324:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/XZmUng:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJNek9yVjB0d0l2N055V196Ym9sMDVXaGtLLVB6QjM0ZmFPcGRXWVNtRzBjXy1YTHB0cWciLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2NoYWxsLzMyNzU1MTA2MDEvNjkzODA5MzUxOTAxL1habVVuZyJ9",
+  "signature": "tL7TwJqZ2myvYZdEK_P6qsyllPVUtL53LyF38pxsUq0wypnX-KNkC2fYvaZgbq0tm5hz8YJ7Asf37ONGUZ6XIEmLTW32SMoJUoQPq0OfUZnYbPxcXXV7svb52CBTtS_DnUpxQVQja7k2luygMjiI4SRtM3ufEU4NnhHZqKC9G4ZAXeA-zNL9-qK87idaDdG00Vhp5Cnp3F9UWDFDKscczUXziyLC7_Yt5OU2Nt5Kba6XbppnSsjmhZU75QHs9qzWdeuqb1L63-Lc1APz98If5HQzQxTZ95KnEXLfV87TBoDelqKf40sQAe3tUvLYN-yvGqRxFqRe1B-W_wyfy38csQ",
+  "payload": "e30"
+}
+2026-04-25 21:13:18,531:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/chall/3275510601/693809351901/XZmUng HTTP/1.1" 200 194
+2026-04-25 21:13:18,533:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 21:13:18 GMT
+Content-Type: application/json
+Content-Length: 194
+Connection: keep-alive
+Boulder-Requester: 3275510601
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index", <https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351901>;rel="up"
+Location: https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/XZmUng
+Replay-Nonce: MzOrV0twyqvoKFA_vuppVtXGTTCuzrGWC6rpLs3mt3BIwfJJ0dg
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "type": "dns-01",
+  "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/XZmUng",
+  "status": "pending",
+  "token": "i1hjLqlaENizPJk8KLuKl0m6nyEQU68mjBCrJ7PTX1U"
+}
+2026-04-25 21:13:18,533:DEBUG:acme.client:Storing nonce: MzOrV0twyqvoKFA_vuppVtXGTTCuzrGWC6rpLs3mt3BIwfJJ0dg
+2026-04-25 21:13:18,534:INFO:certbot._internal.auth_handler:Waiting for verification...
+2026-04-25 21:13:19,541:DEBUG:acme.client:JWS payload:
+b''
+2026-04-25 21:13:19,546:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351801:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJNek9yVjB0d3lxdm9LRkFfdnVwcFZ0WEdUVEN1enJHV0M2cnBMczNtdDNCSXdmSkowZGciLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzMyNzU1MTA2MDEvNjkzODA5MzUxODAxIn0",
+  "signature": "RBb2JmcDVWPUHU6xXl2k2RhnY49oy8ZK6RzwrSZA8lQROxRSKREWEsF_AZcXsJSsSHZy2dEeE98_oT2QHQqXp2XUMlzh6AR2ensjjs7tWIHSBhUBAvbCHLn9NbjlawSJWZAExX9nl2HG5amjQuVrLs8zjQsqOxqViy2NVcKUrLor3JTm8Do2-PmJ1_9Bf9Rl-XCfJLaG8Ys6xrdlLnedLayiD7BFaOIQkSt5KSTK4qiMKqiG_nlbUQS6ikHooRZR5vU4r2mUWK5AlSuJYaq3vnCHToZOTIivXqMdG1X5xYKoMzZHJkOHw_dMKMY8XuhIMEZbJqbCDClHy9OczZMW_A",
+  "payload": ""
+}
+2026-04-25 21:13:19,764:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/3275510601/693809351801 HTTP/1.1" 200 564
+2026-04-25 21:13:19,766:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 21:13:19 GMT
+Content-Type: application/json
+Content-Length: 564
+Connection: keep-alive
+Boulder-Requester: 3275510601
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: vAfF_GdtkxF3EVc32VkJiQfdnlR1hZ7pK737G1ZOyrIGzFqFbMA
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "tomer-shahar.com"
+  },
+  "status": "valid",
+  "expires": "2026-05-25T21:13:18Z",
+  "challenges": [
+    {
+      "type": "dns-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351801/TLXe9w",
+      "status": "valid",
+      "validated": "2026-04-25T21:13:18Z",
+      "token": "ywQDjxfsaqcU_Ypb3BXmXzs2_oHhDC1-QjgvM3MXliE",
+      "validationRecord": [
+        {
+          "hostname": "tomer-shahar.com",
+          "addressUsed": ""
+        }
+      ]
+    }
+  ],
+  "wildcard": true
+}
+2026-04-25 21:13:19,766:DEBUG:acme.client:Storing nonce: vAfF_GdtkxF3EVc32VkJiQfdnlR1hZ7pK737G1ZOyrIGzFqFbMA
+2026-04-25 21:13:19,767:DEBUG:acme.client:JWS payload:
+b''
+2026-04-25 21:13:19,771:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351901:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJ2QWZGX0dkdGt4RjNFVmMzMlZrSmlRZmRubFIxaFo3cEs3MzdHMVpPeXJJR3pGcUZiTUEiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzMyNzU1MTA2MDEvNjkzODA5MzUxOTAxIn0",
+  "signature": "l-0rLJn_Rll8UnPajdyZaAUfT8WLYDsCIvedhLyYirOmPapaoRVsxVbk_MMkc3jrqamNGu5Hb9h1u06MbYckJ9-wNAB-0sSRghYuvXp65EkyTB4PAoeum4KxLubYT5ZDdSkdING-UI9JhDXuE-y-qvBUkPJ7Iqvs_20UQRZYYaq4xQVbijY_GVXMi78oHMU44MqYOhBBbB0FdbjKhYeqJeckd9NYky70rq5xsLJ2xX2NA1iSkH2jPMhl8i8sDj9ScJ2JXQhlBSUoaOG-uTuCDpOtS3cweY_aPzNjAnNl5KCIaLRKmwYB5NUL3n1vPTS_6z5EvDI971BV3U6r3hLVsw",
+  "payload": ""
+}
+2026-04-25 21:13:19,976:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/3275510601/693809351901 HTTP/1.1" 200 544
+2026-04-25 21:13:19,976:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 21:13:20 GMT
+Content-Type: application/json
+Content-Length: 544
+Connection: keep-alive
+Boulder-Requester: 3275510601
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: MzOrV0tw59z9i1qHZXVWlQd1_YXo7aEL6MWI-nkbDuAYejgoue0
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "tomer-shahar.com"
+  },
+  "status": "valid",
+  "expires": "2026-05-25T21:13:19Z",
+  "challenges": [
+    {
+      "type": "dns-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3275510601/693809351901/XZmUng",
+      "status": "valid",
+      "validated": "2026-04-25T21:13:18Z",
+      "token": "i1hjLqlaENizPJk8KLuKl0m6nyEQU68mjBCrJ7PTX1U",
+      "validationRecord": [
+        {
+          "hostname": "tomer-shahar.com",
+          "addressUsed": ""
+        }
+      ]
+    }
+  ]
+}
+2026-04-25 21:13:19,977:DEBUG:acme.client:Storing nonce: MzOrV0tw59z9i1qHZXVWlQd1_YXo7aEL6MWI-nkbDuAYejgoue0
+2026-04-25 21:13:19,977:DEBUG:certbot._internal.error_handler:Calling registered functions
+2026-04-25 21:13:19,977:INFO:certbot._internal.auth_handler:Cleaning up challenges
+2026-04-25 21:13:19,986:DEBUG:urllib3.util.retry:Converted retries value: 5 -> Retry(total=5, connect=None, read=None, redirect=None, status=None)
+2026-04-25 21:13:19,987:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.cloudflare.com:443
+2026-04-25 21:13:20,425:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones?name=tomer-shahar.com&per_page=1 HTTP/1.1" 200 None
+2026-04-25 21:13:20,429:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Found zone_id of c98efdfc1a239b0e4af01e70528d3060 for tomer-shahar.com using name tomer-shahar.com
+2026-04-25 21:13:20,724:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones/c98efdfc1a239b0e4af01e70528d3060/dns_records?type=TXT&name=_acme-challenge.tomer-shahar.com&content=BpZT6G__4X0u9crgmtIt-vUB-w36K7mB0_brTDUxZ64&per_page=1 HTTP/1.1" 200 None
+2026-04-25 21:13:21,115:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "DELETE /client/v4/zones/c98efdfc1a239b0e4af01e70528d3060/dns_records/dd610c8639812ec9e78f1deb33bcf244 HTTP/1.1" 200 None
+2026-04-25 21:13:21,117:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Successfully deleted TXT record.
+2026-04-25 21:13:21,134:DEBUG:urllib3.util.retry:Converted retries value: 5 -> Retry(total=5, connect=None, read=None, redirect=None, status=None)
+2026-04-25 21:13:21,135:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.cloudflare.com:443
+2026-04-25 21:13:21,803:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones?name=tomer-shahar.com&per_page=1 HTTP/1.1" 200 None
+2026-04-25 21:13:21,806:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Found zone_id of c98efdfc1a239b0e4af01e70528d3060 for tomer-shahar.com using name tomer-shahar.com
+2026-04-25 21:13:22,164:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "GET /client/v4/zones/c98efdfc1a239b0e4af01e70528d3060/dns_records?type=TXT&name=_acme-challenge.tomer-shahar.com&content=dCSiPrrtAV_JBo3eWLi94Os5ue-A1Wx0aaQq6GCx12s&per_page=1 HTTP/1.1" 200 None
+2026-04-25 21:13:22,576:DEBUG:urllib3.connectionpool:https://api.cloudflare.com:443 "DELETE /client/v4/zones/c98efdfc1a239b0e4af01e70528d3060/dns_records/3b741df6502c6ff96d4b568709bb6fe0 HTTP/1.1" 200 None
+2026-04-25 21:13:22,578:DEBUG:certbot_dns_cloudflare._internal.dns_cloudflare:Successfully deleted TXT record.
+2026-04-25 21:13:22,584:DEBUG:certbot._internal.client:CSR: CSR(file=None, data=b'-----BEGIN CERTIFICATE REQUEST-----\nMIH9MIGkAgEAMAAwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQi7Sg2bU2BkuVQ\nlnDl7joEuqCm7j+HwYdRi7cJoT4UQDUYLVznd7q+we5pdk2+1mamz2WO4rQ2RLTu\nkBq/J7gpoEIwQAYJKoZIhvcNAQkOMTMwMTAvBgNVHREEKDAmghIqLnRvbWVyLXNo\nYWhhci5jb22CEHRvbWVyLXNoYWhhci5jb20wCgYIKoZIzj0EAwIDSAAwRQIhAJzO\n4pVJ88VjAPDEIZVj1/lW3g0Wp+lj9LawGSm7sIWrAiB4IU1VTBHZvDWJZVfhzzf9\nduyLcu+RCLHOLsOxWuug+w==\n-----END CERTIFICATE REQUEST-----\n', form='pem')
+2026-04-25 21:13:22,585:DEBUG:certbot._internal.client:Will poll for certificate issuance until 2026-04-25 21:14:52.585340
+2026-04-25 21:13:22,586:DEBUG:acme.client:JWS payload:
+b'{\n  "csr": "MIH9MIGkAgEAMAAwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQi7Sg2bU2BkuVQlnDl7joEuqCm7j-HwYdRi7cJoT4UQDUYLVznd7q-we5pdk2-1mamz2WO4rQ2RLTukBq_J7gpoEIwQAYJKoZIhvcNAQkOMTMwMTAvBgNVHREEKDAmghIqLnRvbWVyLXNoYWhhci5jb22CEHRvbWVyLXNoYWhhci5jb20wCgYIKoZIzj0EAwIDSAAwRQIhAJzO4pVJ88VjAPDEIZVj1_lW3g0Wp-lj9LawGSm7sIWrAiB4IU1VTBHZvDWJZVfhzzf9duyLcu-RCLHOLsOxWuug-w"\n}'
+2026-04-25 21:13:22,589:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/finalize/3275510601/504321281721:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJNek9yVjB0dzU5ejlpMXFIWlhWV2xRZDFfWVhvN2FFTDZNV0ktbmtiRHVBWWVqZ291ZTAiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2ZpbmFsaXplLzMyNzU1MTA2MDEvNTA0MzIxMjgxNzIxIn0",
+  "signature": "hYLE8G7OBvrdflg9FeLdNdRY3g9jvWkF3ca9p9PNf_afmZLg1mWoWxWpB0ceOuN0atLxhQnzNPWSVT5lClSajvMqiYRNjvHj428-3WNj2msypcHQj66tlpTPJ5Mjeny_podsKn3slafsKkQheUeaix8pj1VGbZd-0EyaLr6QcAdmobe_ApGNqtD-DcrzjYpYmv70aMdIAyWEuUoyPFuC8IS0qQGNu7nH4KNBy1tqvGGQrDw5UnQc0RDYc61VglNlvY3CTNwo8RoNzcQqL0EhZcBsDZM_4G-M9ogFlpjni32UaCQF0GxpcNbEqDmqTDSLEwlotRWVdxCCfK9c5Krwug",
+  "payload": "ewogICJjc3IiOiAiTUlIOU1JR2tBZ0VBTUFBd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFRaTdTZzJiVTJCa3VWUWxuRGw3am9FdXFDbTdqLUh3WWRSaTdjSm9UNFVRRFVZTFZ6bmQ3cS13ZTVwZGsyLTFtYW16MldPNHJRMlJMVHVrQnFfSjdncG9FSXdRQVlKS29aSWh2Y05BUWtPTVRNd01UQXZCZ05WSFJFRUtEQW1naElxTG5SdmJXVnlMWE5vWVdoaGNpNWpiMjJDRUhSdmJXVnlMWE5vWVdoaGNpNWpiMjB3Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUloQUp6TzRwVko4OFZqQVBERUlaVmoxX2xXM2cwV3AtbGo5TGF3R1NtN3NJV3JBaUI0SVUxVlRCSFp2RFdKWlZmaHp6ZjlkdXlMY3UtUkNMSE9Mc094V3V1Zy13Igp9"
+}
+2026-04-25 21:13:24,828:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/finalize/3275510601/504321281721 HTTP/1.1" 200 601
+2026-04-25 21:13:24,829:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 21:13:24 GMT
+Content-Type: application/json
+Content-Length: 601
+Connection: keep-alive
+Boulder-Requester: 3275510601
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Location: https://acme-v02.api.letsencrypt.org/acme/order/3275510601/504321281721
+Replay-Nonce: MzOrV0twO6IklNzAPDnPF7Tn7LvoP2Bg35l8TMCu05IY1SIC7sg
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "status": "valid",
+  "expires": "2026-05-02T20:45:08Z",
+  "identifiers": [
+    {
+      "type": "dns",
+      "value": "*.tomer-shahar.com"
+    },
+    {
+      "type": "dns",
+      "value": "tomer-shahar.com"
+    }
+  ],
+  "authorizations": [
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351801",
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351901"
+  ],
+  "finalize": "https://acme-v02.api.letsencrypt.org/acme/finalize/3275510601/504321281721",
+  "certificate": "https://acme-v02.api.letsencrypt.org/acme/cert/06e564f1a43e4cda72e5d64de804f8630604"
+}
+2026-04-25 21:13:24,830:DEBUG:acme.client:Storing nonce: MzOrV0twO6IklNzAPDnPF7Tn7LvoP2Bg35l8TMCu05IY1SIC7sg
+2026-04-25 21:13:25,837:DEBUG:acme.client:JWS payload:
+b''
+2026-04-25 21:13:25,844:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/order/3275510601/504321281721:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJNek9yVjB0d082SWtsTnpBUERuUEY3VG43THZvUDJCZzM1bDhUTUN1MDVJWTFTSUM3c2ciLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL29yZGVyLzMyNzU1MTA2MDEvNTA0MzIxMjgxNzIxIn0",
+  "signature": "hGUuqUJwB5CBv9DX1yEajjPNx5ba0QP6YOJnyq5z0mdmBt_S7RbnABNZLuT6cXiuE0aAXHKmValrpZQF2TQ1n8j_RDGxU-MfGIXqbpw_zYx4QTWK9_xy1XpygtaL_7Y0HGNVNmedTI1DKWGRLoRuB3IBAAHXsnOMYjn0pk0E6M-xUu79sCHEsCAML4K8l3YXRz4vgRf6UYFGPJo8uYB4Dug_ERaoaZHTj_Ut-9LoJCsN_ZJIASWClh5DTWMegcuAzE4JE8ICcbkr0HSsw_jR_u6o_yIh0qvbVd-iXGewa_na2J9_zD5em_8TZOqndQdkelCo6xnb-EM2kb3jselbMw",
+  "payload": ""
+}
+2026-04-25 21:13:26,050:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/order/3275510601/504321281721 HTTP/1.1" 200 601
+2026-04-25 21:13:26,051:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 21:13:26 GMT
+Content-Type: application/json
+Content-Length: 601
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Location: https://acme-v02.api.letsencrypt.org/acme/order/3275510601/504321281721
+Replay-Nonce: vAfF_GdtJTVrRcBrlerA9UebIADVtPeooGxeUaVKXDqAQB_tCOs
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "status": "valid",
+  "expires": "2026-05-02T20:45:08Z",
+  "identifiers": [
+    {
+      "type": "dns",
+      "value": "*.tomer-shahar.com"
+    },
+    {
+      "type": "dns",
+      "value": "tomer-shahar.com"
+    }
+  ],
+  "authorizations": [
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351801",
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3275510601/693809351901"
+  ],
+  "finalize": "https://acme-v02.api.letsencrypt.org/acme/finalize/3275510601/504321281721",
+  "certificate": "https://acme-v02.api.letsencrypt.org/acme/cert/06e564f1a43e4cda72e5d64de804f8630604"
+}
+2026-04-25 21:13:26,052:DEBUG:acme.client:Storing nonce: vAfF_GdtJTVrRcBrlerA9UebIADVtPeooGxeUaVKXDqAQB_tCOs
+2026-04-25 21:13:26,053:DEBUG:acme.client:JWS payload:
+b''
+2026-04-25 21:13:26,056:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/cert/06e564f1a43e4cda72e5d64de804f8630604:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzI3NTUxMDYwMSIsICJub25jZSI6ICJ2QWZGX0dkdEpUVnJSY0JybGVyQTlVZWJJQURWdFBlb29HeGVVYVZLWERxQVFCX3RDT3MiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2NlcnQvMDZlNTY0ZjFhNDNlNGNkYTcyZTVkNjRkZTgwNGY4NjMwNjA0In0",
+  "signature": "XvjCrEFTZQ-PAP4MVkMZEuaD0dDwfgVJFkUrwYkObo0ATO-dLJQ22afqFceYhuV3qbm1-Vr80puXtMZfVJuUAGDZvizgLhyrUX69X6RrU3-DtLqUxUCb1mDHDAay1cwXOyGaX_17iXLqbBjEdbtSCS36qfl3rqobyZJmHlu8fw2I2_-MraN7Gv8H81nSwcp9ZoEgVH6UN8ovyB1MSpJ0MgEHhONf_HwhhN1Cu16I1hjyQSh0ekf9fGKiY6RYHNwGM7RV2nQur3hv4u-WOW_NKyzyPtXj9NfyZwWncU7ynGwrK4kp11wZ82jjF2IV45jex6E0JXEv65344Cemz-YxKg",
+  "payload": ""
+}
+2026-04-25 21:13:26,266:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/cert/06e564f1a43e4cda72e5d64de804f8630604 HTTP/1.1" 200 2885
+2026-04-25 21:13:26,268:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 25 Apr 2026 21:13:26 GMT
+Content-Type: application/pem-certificate-chain
+Content-Length: 2885
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index", <https://acme-v02.api.letsencrypt.org/acme/cert/06e564f1a43e4cda72e5d64de804f8630604/1>;rel="alternate"
+Replay-Nonce: vAfF_Gdtba6ok4bTAQ_xLBkvzcuCWK6bv7GNIIZmHfzCjiB-CC8
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+-----BEGIN CERTIFICATE-----
+MIIDoTCCAyegAwIBAgISBuVk8aQ+TNpy5dZN6AT4YwYEMAoGCCqGSM49BAMDMDIx
+CzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQswCQYDVQQDEwJF
+ODAeFw0yNjA0MjUyMDE0NTJaFw0yNjA3MjQyMDE0NTFaMB0xGzAZBgNVBAMMEiou
+dG9tZXItc2hhaGFyLmNvbTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABCLtKDZt
+TYGS5VCWcOXuOgS6oKbuP4fBh1GLtwmhPhRANRgtXOd3ur7B7ml2Tb7WZqbPZY7i
+tDZEtO6QGr8nuCmjggIwMIICLDAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYI
+KwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQUqhfVXgfP6VcS9Kv+4YJK
+Qtg7BbIwHwYDVR0jBBgwFoAUjw0TovYuftFQbDMYOF1ZjiNykcowMgYIKwYBBQUH
+AQEEJjAkMCIGCCsGAQUFBzAChhZodHRwOi8vZTguaS5sZW5jci5vcmcvMC8GA1Ud
+EQQoMCaCEioudG9tZXItc2hhaGFyLmNvbYIQdG9tZXItc2hhaGFyLmNvbTATBgNV
+HSAEDDAKMAgGBmeBDAECATAsBgNVHR8EJTAjMCGgH6AdhhtodHRwOi8vZTguYy5s
+ZW5jci5vcmcvNS5jcmwwggENBgorBgEEAdZ5AgQCBIH+BIH7APkAdgDIo8R/x7Ot
+uTVrAT9qehJt4zpOQ6XGRvmXrTl1mR3PmgAAAZ3GfXDVAAAEAwBHMEUCIGLop/7/
+e8/f9BttySZRzr2QMLOf9xdosET4IcvvlL5+AiEAxDwSeKN9sRBP2N/sE9vW8OVi
+1h4yErvvobzD/8PTdBkAfwAai51rD/6/gbR5OcbSMQqG1tEC1PBG4hgsneNfXiYl
+7wAAAZ3GfXP1AAgAAAUADBkT+QQDAEgwRgIhANQEQB+fRz0JSDZzKj7XobvKjAO/
+9u9k92UbOpE/NAkHAiEA7NsI9dNGYgNurJ+X/BQXxI4FMoEnxcyVdIjNgqEnXm8w
+CgYIKoZIzj0EAwMDaAAwZQIxAP5t35q/f+qSNS9r2SdY0EGprg4P3NxCt+P98Loh
+2s2ISxN1KOCNysvc8ETPIcsJXAIwN9DCpK6OxPPL4nRSm5TjXVJ6nzHfa7aevi7j
+s7nqlOXe5UCDlnZj0giE6swKdFsu
+-----END CERTIFICATE-----
+
+-----BEGIN CERTIFICATE-----
+MIIEVjCCAj6gAwIBAgIQY5WTY8JOcIJxWRi/w9ftVjANBgkqhkiG9w0BAQsFADBP
+MQswCQYDVQQGEwJVUzEpMCcGA1UEChMgSW50ZXJuZXQgU2VjdXJpdHkgUmVzZWFy
+Y2ggR3JvdXAxFTATBgNVBAMTDElTUkcgUm9vdCBYMTAeFw0yNDAzMTMwMDAwMDBa
+Fw0yNzAzMTIyMzU5NTlaMDIxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBF
+bmNyeXB0MQswCQYDVQQDEwJFODB2MBAGByqGSM49AgEGBSuBBAAiA2IABNFl8l7c
+S7QMApzSsvru6WyrOq44ofTUOTIzxULUzDMMNMchIJBwXOhiLxxxs0LXeb5GDcHb
+R6EToMffgSZjO9SNHfY9gjMy9vQr5/WWOrQTZxh7az6NSNnq3u2ubT6HTKOB+DCB
+9TAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwIGCCsGAQUFBwMB
+MBIGA1UdEwEB/wQIMAYBAf8CAQAwHQYDVR0OBBYEFI8NE6L2Ln7RUGwzGDhdWY4j
+cpHKMB8GA1UdIwQYMBaAFHm0WeZ7tuXkAXOACIjIGlj26ZtuMDIGCCsGAQUFBwEB
+BCYwJDAiBggrBgEFBQcwAoYWaHR0cDovL3gxLmkubGVuY3Iub3JnLzATBgNVHSAE
+DDAKMAgGBmeBDAECATAnBgNVHR8EIDAeMBygGqAYhhZodHRwOi8veDEuYy5sZW5j
+ci5vcmcvMA0GCSqGSIb3DQEBCwUAA4ICAQBnE0hGINKsCYWi0Xx1ygxD5qihEjZ0
+RI3tTZz1wuATH3ZwYPIp97kWEayanD1j0cDhIYzy4CkDo2jB8D5t0a6zZWzlr98d
+AQFNh8uKJkIHdLShy+nUyeZxc5bNeMp1Lu0gSzE4McqfmNMvIpeiwWSYO9w82Ob8
+otvXcO2JUYi3svHIWRm3+707DUbL51XMcY2iZdlCq4Wa9nbuk3WTU4gr6LY8MzVA
+aDQG2+4U3eJ6qUF10bBnR1uuVyDYs9RhrwucRVnfuDj29CMLTsplM5f5wSV5hUpm
+Uwp/vV7M4w4aGunt74koX71n4EdagCsL/Yk5+mAQU0+tue0JOfAV/R6t1k+Xk9s2
+HMQFeoxppfzAVC04FdG9M+AC2JWxmFSt6BCuh3CEey3fE52Qrj9YM75rtvIjsm/1
+Hl+u//Wqxnu1ZQ4jpa+VpuZiGOlWrqSP9eogdOhCGisnyewWJwRQOqK16wiGyZeR
+xs/Bekw65vwSIaVkBruPiTfMOo0Zh4gVa8/qJgMbJbyrwwG97z/PRgmLKCDl8z3d
+tA0Z7qq7fta0Gl24uyuB05dqI5J1LvAzKuWdIjT1tP8qCoxSE/xpix8hX2dt3h+/
+jujUgFPFZ0EVZ0xSyBNRF3MboGZnYXFUxpNjTWPKpagDHJQmqrAcDmWJnMsFY3jS
+u1igv3OefnWjSQ==
+-----END CERTIFICATE-----
+
+2026-04-25 21:13:26,269:DEBUG:acme.client:Storing nonce: vAfF_Gdtba6ok4bTAQ_xLBkvzcuCWK6bv7GNIIZmHfzCjiB-CC8
+2026-04-25 21:13:26,271:DEBUG:certbot._internal.storage:Creating directory /etc/letsencrypt/archive.
+2026-04-25 21:13:26,272:DEBUG:certbot._internal.storage:Creating directory /etc/letsencrypt/live.
+2026-04-25 21:13:26,275:DEBUG:certbot._internal.storage:Writing README to /etc/letsencrypt/live/README.
+2026-04-25 21:13:26,276:DEBUG:certbot._internal.storage:Creating directory /etc/letsencrypt/archive/tomer-shahar.com.
+2026-04-25 21:13:26,277:DEBUG:certbot._internal.storage:Creating directory /etc/letsencrypt/live/tomer-shahar.com.
+2026-04-25 21:13:26,281:DEBUG:certbot._internal.storage:Writing certificate to /etc/letsencrypt/live/tomer-shahar.com/cert.pem.
+2026-04-25 21:13:26,282:DEBUG:certbot._internal.storage:Writing private key to /etc/letsencrypt/live/tomer-shahar.com/privkey.pem.
+2026-04-25 21:13:26,283:DEBUG:certbot._internal.storage:Writing chain to /etc/letsencrypt/live/tomer-shahar.com/chain.pem.
+2026-04-25 21:13:26,283:DEBUG:certbot._internal.storage:Writing full chain to /etc/letsencrypt/live/tomer-shahar.com/fullchain.pem.
+2026-04-25 21:13:26,284:DEBUG:certbot._internal.storage:Writing README to /etc/letsencrypt/live/tomer-shahar.com/README.
+2026-04-25 21:13:26,292:DEBUG:certbot.configuration:Var account=9c99d38342c7404d1ae2f92f5a1f27a0 (set by user).
+2026-04-25 21:13:26,293:DEBUG:certbot._internal.plugins.selection:Requested authenticator dns-cloudflare and installer None
+2026-04-25 21:13:26,293:DEBUG:certbot._internal.plugins.selection:Requested authenticator dns-cloudflare and installer None
+2026-04-25 21:13:26,294:DEBUG:certbot.configuration:Var dns_cloudflare_propagation_seconds=30 (set by user).
+2026-04-25 21:13:26,294:DEBUG:certbot.configuration:Var dns_cloudflare_credentials=/etc/cloudflare/cloudflare.ini (set by user).
+2026-04-25 21:13:26,299:DEBUG:certbot._internal.display.obj:Notifying user: 
+Successfully received certificate.
+Certificate is saved at: /etc/letsencrypt/live/tomer-shahar.com/fullchain.pem
+Key is saved at:         /etc/letsencrypt/live/tomer-shahar.com/privkey.pem
+This certificate expires on 2026-07-24.
+These files will be updated when the certificate renews.
+2026-04-25 21:13:26,299:DEBUG:certbot._internal.display.obj:Notifying user: NEXT STEPS:
+2026-04-25 21:13:26,299:DEBUG:certbot._internal.display.obj:Notifying user: - The certificate will need to be renewed before it expires. Certbot can automatically renew the certificate in the background, but you may need to take steps to enable that functionality. See https://certbot.org/renewal-setup for instructions.
+2026-04-25 21:13:26,301:DEBUG:certbot._internal.display.obj:Notifying user: If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
